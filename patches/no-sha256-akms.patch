@@ -1,0 +1,23 @@
+Index: network-manager-1.46.0/src/core/supplicant/nm-supplicant-config.c
+===================================================================
+--- network-manager-1.46.0.orig/src/core/supplicant/nm-supplicant-config.c
++++ network-manager-1.46.0/src/core/supplicant/nm-supplicant-config.c
+@@ -896,8 +896,7 @@ nm_supplicant_config_add_setting_wireles
+     } else if (nm_streq(key_mgmt, "wpa-psk")) {
+         if (pmf != NM_SETTING_WIRELESS_SECURITY_PMF_REQUIRED)
+             g_string_append(key_mgmt_conf, "WPA-PSK");
+-        if (_get_capability(priv, NM_SUPPL_CAP_TYPE_PMF))
+-            g_string_append(key_mgmt_conf, " WPA-PSK-SHA256");
++        /* Broadcom wl cannot do WPA-PSK-SHA256: not requested. */
+         if (!is_ap && _get_capability(priv, NM_SUPPL_CAP_TYPE_FT))
+             g_string_append(key_mgmt_conf, " FT-PSK");
+ 
+@@ -950,7 +949,7 @@ nm_supplicant_config_add_setting_wireles
+                 g_string_append(key_mgmt_conf, " FT-EAP-SHA384");
+         }
+         if (_get_capability(priv, NM_SUPPL_CAP_TYPE_PMF)) {
+-            g_string_append(key_mgmt_conf, " WPA-EAP-SHA256");
++            /* Broadcom wl cannot do WPA-EAP-SHA256: not requested. */
+             if (_get_capability(priv, NM_SUPPL_CAP_TYPE_SUITEB192)
+                 && pmf == NM_SETTING_WIRELESS_SECURITY_PMF_REQUIRED)
+                 g_string_append(key_mgmt_conf, " WPA-EAP-SUITE-B-192");

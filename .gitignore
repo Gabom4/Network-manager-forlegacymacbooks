@@ -1,0 +1,4 @@
+# Downloaded source, build output and logs
+build/
+*.deb
+*.log
