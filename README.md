@@ -83,6 +83,27 @@ they're installed (`apt policy network-manager`).
 NetworkManager relies on the SHA256 types this patch removes, so it would have
 no key type left to ask for. The `wl` driver can't do PMF anyway.
 
+## Getting it
+
+Either download the latest release from the
+[Releases page](https://github.com/Gabom4/Network-manager-forlegacymacbooks/releases)
+and check it against the published checksums:
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing
+tar xf network-manager-wl-eduroam-*.tar.gz && cd network-manager-wl-eduroam-*/
+```
+
+or clone the repository:
+
+```bash
+git clone https://github.com/Gabom4/Network-manager-forlegacymacbooks.git
+cd Network-manager-forlegacymacbooks
+```
+
+The release files contain only the scripts and the patch. You build the packages
+yourself on your own machine (next section), so no prebuilt binaries are involved.
+
 ## Build and install
 
 Tested on Linux Mint 22.3 (Ubuntu 24.04 "noble"), NetworkManager
